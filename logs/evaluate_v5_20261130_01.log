@@ -1,0 +1,11 @@
+lightgbm: oceniono CTU-Honeypot-Capture-4-1, n=452
+lightgbm: oceniono CTU-IoT-Malware-Capture-34-1, n=23145
+lightgbm: oceniono CTU-Honeypot-Capture-7-1__Somfy-01, n=130
+lightgbm: oceniono CTU-IoT-Malware-Capture-20-1, n=3209
+lightgbm: oceniono CTU-IoT-Malware-Capture-21-1, n=3286
+lightgbm: oceniono CTU-IoT-Malware-Capture-60-1, n=3581028
+   model                         test  roc_auc  average_precision   recall  fpr  training_seconds  flows_per_second
+lightgbm                   test_known 0.954403           0.984411 0.005466  0.0          3.829072     411403.131985
+lightgbm   test_known_benign_majority 0.956485           0.138919 0.000000  0.0          3.829072               NaN
+lightgbm                 test_unknown 0.869842           0.998854 0.000000  0.0          3.829072     863113.358395
+lightgbm test_unknown_benign_majority 0.867693           0.037097 0.000000  0.0          3.829072               NaN

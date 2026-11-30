@@ -1,0 +1,149 @@
+{
+  "train": [
+    "CTU-IoT-Malware-Capture-1-1",
+    "CTU-IoT-Malware-Capture-17-1",
+    "CTU-IoT-Malware-Capture-3-1",
+    "CTU-IoT-Malware-Capture-33-1",
+    "CTU-IoT-Malware-Capture-36-1",
+    "CTU-IoT-Malware-Capture-39-1",
+    "CTU-IoT-Malware-Capture-42-1",
+    "CTU-IoT-Malware-Capture-43-1",
+    "CTU-IoT-Malware-Capture-49-1",
+    "CTU-IoT-Malware-Capture-52-1",
+    "CTU-IoT-Malware-Capture-7-1",
+    "CTU-IoT-Malware-Capture-8-1",
+    "CTU-IoT-Malware-Capture-9-1"
+  ],
+  "valid": [
+    "CTU-Honeypot-Capture-5-1",
+    "CTU-IoT-Malware-Capture-35-1",
+    "CTU-IoT-Malware-Capture-44-1",
+    "CTU-IoT-Malware-Capture-48-1"
+  ],
+  "test_known": [
+    "CTU-Honeypot-Capture-4-1",
+    "CTU-IoT-Malware-Capture-34-1"
+  ],
+  "test_unknown": [
+    "CTU-Honeypot-Capture-7-1__Somfy-01",
+    "CTU-IoT-Malware-Capture-20-1",
+    "CTU-IoT-Malware-Capture-21-1",
+    "CTU-IoT-Malware-Capture-60-1"
+  ]
+}
+CTU-IoT-Malware-Capture-1-1: próbka=100000, klasy={'benign': 50000, 'malicious': 50000}
+CTU-IoT-Malware-Capture-17-1: próbka=81438, klasy={'benign': 31438, 'malicious': 50000}
+CTU-IoT-Malware-Capture-3-1: próbka=54536, klasy={'benign': 4536, 'malicious': 50000}
+CTU-IoT-Malware-Capture-33-1: próbka=100000, klasy={'benign': 50000, 'malicious': 50000}
+CTU-IoT-Malware-Capture-36-1: próbka=52663, klasy={'benign': 2663, 'malicious': 50000}
+CTU-IoT-Malware-Capture-39-1: próbka=57337, klasy={'benign': 7337, 'malicious': 50000}
+CTU-IoT-Malware-Capture-42-1: próbka=4426, klasy={'benign': 4420, 'malicious': 6}
+CTU-IoT-Malware-Capture-43-1: próbka=100000, klasy={'benign': 50000, 'malicious': 50000}
+CTU-IoT-Malware-Capture-49-1: próbka=53665, klasy={'benign': 3665, 'malicious': 50000}
+CTU-IoT-Malware-Capture-52-1: próbka=51794, klasy={'benign': 1794, 'malicious': 50000}
+CTU-IoT-Malware-Capture-7-1: próbka=100000, klasy={'benign': 50000, 'malicious': 50000}
+CTU-IoT-Malware-Capture-8-1: próbka=10403, klasy={'benign': 2181, 'malicious': 8222}
+CTU-IoT-Malware-Capture-9-1: próbka=72548, klasy={'benign': 22548, 'malicious': 50000}
+CTU-Honeypot-Capture-5-1: próbka=1374, klasy={'benign': 1374, 'malicious': 0}
+CTU-IoT-Malware-Capture-35-1: próbka=10000, klasy={'benign': 5000, 'malicious': 5000}
+CTU-IoT-Malware-Capture-44-1: próbka=237, klasy={'benign': 211, 'malicious': 26}
+CTU-IoT-Malware-Capture-48-1: próbka=8734, klasy={'benign': 3734, 'malicious': 5000}
+Trening lightgbm, backend=cuda
+[LightGBM] [Warning] Using sparse features with CUDA is currently not supported.
+[LightGBM] [Info] Number of positive: 558228, number of negative: 280582
+[LightGBM] [Warning] Metric auc is not implemented in cuda version. Fall back to evaluation on CPU.
+[LightGBM] [Info] Total Bins 2540
+[LightGBM] [Info] Number of data points in the train set: 838810, number of used features: 16
+[LightGBM] [Warning] Metric auc is not implemented in cuda version. Fall back to evaluation on CPU.
+[LightGBM] [Info] [binary:BoostFromScore]: pavg=0.833333 -> initscore=1.609438
+[LightGBM] [Info] Start training from score 1.609438
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 97 leaves.
+Training until validation scores don't improve for 50 rounds
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 91 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 85 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 93 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 86 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 92 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 51 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 55 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 95 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 58 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 114 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 92 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 94 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 55 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 111 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 94 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 56 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 86 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 107 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 83 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 89 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 89 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 94 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 84 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 88 leaves.
+[25]	valid_0's auc: 0.592156
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 110 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 93 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 114 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 46 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 84 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 111 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 92 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 123 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 83 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 102 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 104 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 87 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 120 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 106 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 71 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 124 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 117 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 62 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 106 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 118 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 67 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 110 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 111 leaves.
+[50]	valid_0's auc: 0.610372
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 65 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 125 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 119 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 75 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 60 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 117 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 109 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 107 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 107 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 110 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 107 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 116 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 71 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 121 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 116 leaves.
+[75]	valid_0's auc: 0.606851
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 72 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 125 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 115 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 108 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 74 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 92 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 83 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 99 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 104 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 77 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 78 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 123 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 118 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 121 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 97 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 114 leaves.
+[100]	valid_0's auc: 0.572895
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 75 leaves.
+[LightGBM] [Warning] No further splits with positive gain, training stopped with 115 leaves.
+Early stopping, best iteration is:
+[54]	valid_0's auc: 0.611741
+lightgbm: valid ROC-AUC=0.611741, próg=0.98860522, FPR=0.000872, recall=0.248155
+Zapisano eksperyment: /home/inf1s-22z/miler.patryk/ztk/projekt/iot23-detector/results/v5_weight_20261130_01/experiment.json. Następny krok: python evaluate.py
