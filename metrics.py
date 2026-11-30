@@ -30,15 +30,42 @@ def threshold_rates(y, proba, threshold):
     }
 
 
-def pick_threshold(y, proba, target_fpr):
+def pick_threshold(y, proba, target_fpr, groups=None):
     y, proba = validate_scores(y, proba)
     if len(np.unique(y)) != 2 or not 0 <= target_fpr <= 1:
         raise ValueError("Dobór progu wymaga obu klas i FPR w [0, 1]")
     fpr, tpr, thresholds = roc_curve(y, proba, drop_intermediate=False)
     thresholds[0] = np.nextafter(1.0, np.inf)  # skończony próg „żadnych alarmów”, także gdy p=1
-    eligible = np.flatnonzero(fpr <= target_fpr)
-    index = eligible[np.argmax(tpr[eligible])]
-    threshold = float(thresholds[index])
+    if groups is None:
+        eligible = np.flatnonzero(fpr <= target_fpr)
+        index = eligible[np.argmax(tpr[eligible])]
+        threshold = float(thresholds[index])
+    else:
+        groups = np.asarray(groups)
+        if groups.shape != y.shape:
+            raise ValueError("Grupy muszą mieć długość etykiet")
+        sorted_scores = {}
+        for group in np.unique(groups):
+            mask = groups == group
+            group_y, group_p = y[mask], proba[mask]
+            sorted_scores[group] = (np.sort(group_p[group_y == 0]), np.sort(group_p[group_y == 1]))
+        threshold, best = None, -1.0
+        for candidate in thresholds:
+            recalls, allowed = [], True
+            for benign, malicious in sorted_scores.values():
+                if len(benign):
+                    false_positives = len(benign) - np.searchsorted(benign, candidate, side="left")
+                    if false_positives / len(benign) > target_fpr:
+                        allowed = False
+                        break
+                if len(malicious):
+                    true_positives = len(malicious) - np.searchsorted(malicious, candidate, side="left")
+                    recalls.append(true_positives / len(malicious))
+            if allowed and recalls and sum(recalls) / len(recalls) > best:
+                best = sum(recalls) / len(recalls)
+                threshold = float(candidate)
+        if threshold is None:
+            threshold = float(thresholds[0])  # żadnych alarmów, gdy żaden próg nie mieści FPR
     rates = threshold_rates(y, proba, threshold)
     if rates["fpr"] > target_fpr:
         raise ValueError("Wybrany próg przekracza docelowy FPR")

@@ -168,14 +168,16 @@ def sample_capture(capture, cap, seed=C.SEED, balance=True):
     return sample.drop(columns=["_row", "_key", "_stratum"]), info
 
 
-def load_sample(captures, cap, balance=True):
-    frames, info = [], {}
+def load_sample(captures, cap, balance=True, return_groups=False):
+    frames, info, groups = [], {}, []
     for capture in captures:
         frame, info[capture] = sample_capture(capture, cap, balance=balance)
         frames.append(frame)
+        groups.append(np.full(len(frame), capture))
         print(f"{capture}: próbka={len(frame)}, klasy={info[capture]['sample_counts']}", flush=True)
     df = pd.concat(frames, ignore_index=True)
     y = df.pop(C.LABEL).to_numpy()
     if len(np.unique(y)) != 2:
         raise ValueError(f"Podział {captures} musi zawierać obie klasy")
-    return df[FEATURES], y, info
+    result = (df[FEATURES], y, info)
+    return result + (np.concatenate(groups),) if return_groups else result

@@ -88,6 +88,9 @@ GENERALIZATION_BENIGN = "CTU-Honeypot-Capture-7-1"
 
 TARGET_FPR = 0.01
 CAP_PER_CAPTURE = 100_000
+# Walidacja 10k/capture z wyrównaniem klas: bez tego jedno skanowanie Mirai
+# stanowi 82% malicious i narzuca próg, który nie działa na inne zachowania.
+VALID_CAP_PER_CAPTURE = 10_000
 BATCH_ROWS = 100_000
 BENIGN_PER_MALICIOUS = 99  # dodatkowy kontrolowany test, bez powielania benign
 
@@ -127,6 +130,8 @@ LGBM_PARAMS = dict(
 )
 LGBM_ROUNDS = 500
 LGBM_EARLY_STOP = 50
+# Eksperymentalne wzmocnienie wagi malicious; domyślnie 1, bez zmiany dotychczasowych testów.
+LGBM_POSITIVE_WEIGHT_MULTIPLIER = float(os.environ.get("DETECTOR_LGBM_WEIGHT", "1"))
 
 LOGISTIC_EPOCHS = 30
 LOGISTIC_ALPHA = 0.0001

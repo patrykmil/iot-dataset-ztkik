@@ -41,7 +41,9 @@ def main():
     signatures = {capture: file_signature(capture) for capture in manifest}
     print(json.dumps(split, indent=2), flush=True)
     Xf, yf, fit_sampling = load_sample(split["train"], args.cap_per_capture)
-    Xv, yv, valid_sampling = load_sample(split["valid"], args.cap_per_capture, balance=False)
+    Xv, yv, valid_sampling, valid_groups = load_sample(
+        split["valid"], C.VALID_CAP_PER_CAPTURE, balance=True, return_groups=True
+    )
     experiment_id = uuid.uuid4().hex
     versions = {name: importlib.metadata.version(name) for name in ("numpy", "pandas", "pyarrow", "scikit-learn")}
     for model, package in (("lightgbm", "lightgbm"), ("mlp", "torch")):
@@ -51,13 +53,14 @@ def main():
         "id": experiment_id, "status": "running", "models": args.models, "device": args.device,
         "seed": C.SEED, "threads": C.THREADS, "target_fpr": C.TARGET_FPR,
         "features": FEATURES, "split": split,
-        "protocol": {"name": "behavior-balanced-development-v3", "evaluation_role": "development",
+        "protocol": {"name": "balanced-valid-group-fpr-v4", "evaluation_role": "development",
                      "benign_per_malicious": C.BENIGN_PER_MALICIOUS},
         "families": {capture: family_of(capture) for capture in manifest},
         "files": signatures, "versions": versions, "python": platform.python_version(),
-        "sampling": {"method": "class_behavior_priority_reservoir", "validation_method": "stratified_priority_reservoir",
+        "sampling": {"method": "class_behavior_priority_reservoir", "validation_method": "class_behavior_priority_reservoir",
                      "cap_per_class": args.cap_per_capture // 2, "cap_per_capture": args.cap_per_capture,
-                     "train": fit_sampling, "valid": valid_sampling},
+                     "validation_cap_per_capture": C.VALID_CAP_PER_CAPTURE,
+                     "threshold_groups": "capture", "train": fit_sampling, "valid": valid_sampling},
     }
     if torch is not None and args.device == "cuda":
         experiment["gpu"] = {"name": torch.cuda.get_device_name(0), "pytorch_cuda": torch.version.cuda}
@@ -91,7 +94,7 @@ def main():
             model, details = train_mlp(encoded_fit, yf, encoded_valid, yv, device, directory)
         training_seconds = time.perf_counter() - start
         proba = predict(name, model, Xv, details, preprocessor, device)
-        threshold, rates = pick_threshold(yv, proba, C.TARGET_FPR)
+        threshold, rates = pick_threshold(yv, proba, C.TARGET_FPR, valid_groups)
         metadata = {
             "experiment_id": experiment_id, "model": name, "training_device": device,
             "training_seconds": training_seconds, "threshold": threshold,
