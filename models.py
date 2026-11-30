@@ -53,7 +53,7 @@ def train_lightgbm(Xf, yf, Xv, yv, device, directory):
     Xf = categorical_frame(Xf)
     categories = {col: Xf[col].cat.categories.tolist() for col in C.CATEGORICAL}
     Xv = categorical_frame(Xv, categories)
-    weight = positive_weight(yf) * C.LGBM_POSITIVE_WEIGHT_MULTIPLIER
+    weight = positive_weight(yf)
     params = {**C.LGBM_PARAMS, "device_type": device}
     if device == "cuda":
         params["gpu_device_id"] = 0
@@ -73,9 +73,7 @@ def train_lightgbm(Xf, yf, Xv, yv, device, directory):
     if not model.feature_importance().any():
         raise RuntimeError(f"LightGBM ({device}) nie utworzył żadnego podziału; model jest stały. Sprawdź dane i log treningu.")
     model.save_model(str(directory / "model.txt"))
-    return model, {"parameters": params, "positive_weight": weight,
-                   "positive_weight_multiplier": C.LGBM_POSITIVE_WEIGHT_MULTIPLIER,
-                   "best_iteration": model.best_iteration, "categories": categories}
+    return model, {"parameters": params, "positive_weight": weight, "best_iteration": model.best_iteration, "categories": categories}
 
 
 def train_logistic(Xf, yf, Xv, yv, directory):

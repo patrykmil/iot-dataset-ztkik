@@ -130,8 +130,6 @@ LGBM_PARAMS = dict(
 )
 LGBM_ROUNDS = 500
 LGBM_EARLY_STOP = 50
-# Eksperymentalne wzmocnienie wagi malicious; domyślnie 1, bez zmiany dotychczasowych testów.
-LGBM_POSITIVE_WEIGHT_MULTIPLIER = float(os.environ.get("DETECTOR_LGBM_WEIGHT", "1"))
 
 LOGISTIC_EPOCHS = 30
 LOGISTIC_ALPHA = 0.0001
