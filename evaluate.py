@@ -18,22 +18,8 @@ from sklearn.metrics import precision_recall_curve, roc_curve
 
 import config as C
 from data import FEATURES, capture_batches, file_signature, validate_split, write_json
-from metrics import score_metrics
+from metrics import benign_majority_indices, score_metrics
 from models import load_model, predict, torch_runtime
-
-
-def benign_majority_indices(y, ratio=C.BENIGN_PER_MALICIOUS, seed=C.SEED):
-    if not isinstance(ratio, int) or ratio < 1:
-        raise ValueError("liczba benign na malicious musi być dodatnią liczbą całkowitą")
-    y = np.asarray(y)
-    if y.ndim != 1 or not np.isin(y, [0, 1]).all():
-        raise ValueError("wymagany wektor etykiet 0/1")
-    benign, malicious = np.flatnonzero(y == 0), np.flatnonzero(y == 1)
-    size = min(len(malicious), len(benign) // ratio)
-    if not size:
-        return None
-    selected = np.random.default_rng(seed).choice(malicious, size=size, replace=False)
-    return np.sort(np.concatenate([benign, selected]))
 
 
 def evaluate_subset(name, model, metadata, captures, families, preprocessor, device,

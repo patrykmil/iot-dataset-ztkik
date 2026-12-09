@@ -1,0 +1,106 @@
+{
+  "id": "f1ad1ae3f6874acb9e6725cd7f35fbed",
+  "status": "complete",
+  "dataset": "nsl-kdd",
+  "models": [
+    "lightgbm",
+    "logistic",
+    "mlp"
+  ],
+  "device": "cuda",
+  "seed": 42,
+  "threads": 4,
+  "target_fpr": 0.01,
+  "features": [
+    "duration",
+    "protocol_type",
+    "service",
+    "flag",
+    "src_bytes",
+    "dst_bytes",
+    "land",
+    "wrong_fragment",
+    "urgent",
+    "hot",
+    "num_failed_logins",
+    "logged_in",
+    "num_compromised",
+    "root_shell",
+    "su_attempted",
+    "num_root",
+    "num_file_creations",
+    "num_shells",
+    "num_access_files",
+    "num_outbound_cmds",
+    "is_host_login",
+    "is_guest_login",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "diff_srv_rate",
+    "srv_diff_host_rate",
+    "dst_host_count",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate"
+  ],
+  "categorical": [
+    "protocol_type",
+    "service",
+    "flag"
+  ],
+  "protocol": {
+    "name": "nsl-kdd-stratified-valid-global-fpr",
+    "evaluation_role": "benchmark",
+    "benign_per_malicious": 99,
+    "threshold_groups": null
+  },
+  "files": {
+    "KDDTrain+.txt": {
+      "sha256": "1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95",
+      "rows": 125973
+    },
+    "KDDTest+.txt": {
+      "sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84",
+      "rows": 22544
+    }
+  },
+  "split": {
+    "train": {
+      "rows": 100778,
+      "benign": 53874,
+      "malicious": 46904,
+      "row_indices_sha256": "56cf16263f4b2b55fdb9e5f7d93a1a2a2269d429d271e9a58d1cccad4e601e7c"
+    },
+    "valid": {
+      "rows": 25195,
+      "benign": 13469,
+      "malicious": 11726,
+      "row_indices_sha256": "baf67c0bc49ce405a378c57d81d2d1b8bbc44fd81bd69cb9533568c231150387"
+    },
+    "test": {
+      "rows": 22544,
+      "benign": 9711,
+      "malicious": 12833,
+      "source": "KDDTest+.txt"
+    }
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "torch": "2.14.1+cu132"
+  },
+  "python": "3.13.5"
+}

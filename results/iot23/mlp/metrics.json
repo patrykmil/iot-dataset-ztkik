@@ -1,0 +1,732 @@
+{
+  "test_known": {
+    "n": 23597,
+    "benign": 2375,
+    "malicious": 21222,
+    "malware_rate": 0.8993516124931136,
+    "average_precision_baseline": 0.8993516124931136,
+    "threshold": 0.9947870969772339,
+    "confusion_at_threshold": [
+      [
+        2321,
+        54
+      ],
+      [
+        21138,
+        84
+      ]
+    ],
+    "precision": 0.6086956521739131,
+    "recall": 0.003958156629912355,
+    "f1": 0.007865168539325843,
+    "fpr": 0.02273684210526316,
+    "roc_auc": 0.3291698088875,
+    "average_precision": 0.908647222054352,
+    "oracle_tpr_at_fpr_1pct": 0.001790594665912732,
+    "oracle_tpr_at_fpr_0_1pct": 0.0,
+    "prediction_seconds": 0.20100849400114384,
+    "flows_per_second": 117393.04907117866,
+    "prediction_device": "cuda",
+    "per_capture": {
+      "CTU-Honeypot-Capture-4-1": {
+        "family": "benign",
+        "n": 452,
+        "benign": 452,
+        "malicious": 0,
+        "malware_rate": 0.0,
+        "average_precision_baseline": 0.0,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            407,
+            45
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "fpr": 0.09955752212389381,
+        "roc_auc": null,
+        "average_precision": null,
+        "oracle_tpr_at_fpr_1pct": null,
+        "oracle_tpr_at_fpr_0_1pct": null
+      },
+      "CTU-IoT-Malware-Capture-34-1": {
+        "family": "Mirai",
+        "n": 23145,
+        "benign": 1923,
+        "malicious": 21222,
+        "malware_rate": 0.9169151004536616,
+        "average_precision_baseline": 0.9169151004536616,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            1914,
+            9
+          ],
+          [
+            21138,
+            84
+          ]
+        ],
+        "precision": 0.9032258064516129,
+        "recall": 0.003958156629912355,
+        "f1": 0.007881773399014778,
+        "fpr": 0.0046801872074883,
+        "roc_auc": 0.3141576459401793,
+        "average_precision": 0.92958777588944,
+        "oracle_tpr_at_fpr_1pct": 0.004193761191216662,
+        "oracle_tpr_at_fpr_0_1pct": 0.0
+      }
+    },
+    "per_family": {
+      "benign": {
+        "n": 452,
+        "benign": 452,
+        "malicious": 0,
+        "malware_rate": 0.0,
+        "average_precision_baseline": 0.0,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            407,
+            45
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "fpr": 0.09955752212389381,
+        "roc_auc": null,
+        "average_precision": null,
+        "oracle_tpr_at_fpr_1pct": null,
+        "oracle_tpr_at_fpr_0_1pct": null
+      },
+      "Mirai": {
+        "n": 23145,
+        "benign": 1923,
+        "malicious": 21222,
+        "malware_rate": 0.9169151004536616,
+        "average_precision_baseline": 0.9169151004536616,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            1914,
+            9
+          ],
+          [
+            21138,
+            84
+          ]
+        ],
+        "precision": 0.9032258064516129,
+        "recall": 0.003958156629912355,
+        "f1": 0.007881773399014778,
+        "fpr": 0.0046801872074883,
+        "roc_auc": 0.3141576459401793,
+        "average_precision": 0.92958777588944,
+        "oracle_tpr_at_fpr_1pct": 0.004193761191216662,
+        "oracle_tpr_at_fpr_0_1pct": 0.0
+      }
+    },
+    "macro_capture_fpr": 0.05211885466569105,
+    "macro_capture_recall": 0.003958156629912355,
+    "benign_majority": {
+      "available": true,
+      "n": 2398,
+      "benign": 2375,
+      "malicious": 23,
+      "malware_rate": 0.009591326105087573,
+      "average_precision_baseline": 0.009591326105087573,
+      "threshold": 0.9947870969772339,
+      "confusion_at_threshold": [
+        [
+          2321,
+          54
+        ],
+        [
+          23,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.02273684210526316,
+      "roc_auc": 0.3094736842105263,
+      "average_precision": 0.014144411900347601,
+      "oracle_tpr_at_fpr_1pct": 0.0,
+      "oracle_tpr_at_fpr_0_1pct": 0.0,
+      "sampling": "all_benign_uniform_malicious_without_replacement",
+      "seed": 42,
+      "maximum_malware_rate": 0.01,
+      "row_indices_sha256": "144ed90b3dfa13fb4a0c2c091c7e99c2d7eeafb684334588220f6fcc86cec282",
+      "per_capture": {
+        "CTU-Honeypot-Capture-4-1": {
+          "family": "benign",
+          "n": 452,
+          "benign": 452,
+          "malicious": 0,
+          "malware_rate": 0.0,
+          "average_precision_baseline": 0.0,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              407,
+              45
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.09955752212389381,
+          "roc_auc": null,
+          "average_precision": null,
+          "oracle_tpr_at_fpr_1pct": null,
+          "oracle_tpr_at_fpr_0_1pct": null
+        },
+        "CTU-IoT-Malware-Capture-34-1": {
+          "family": "Mirai",
+          "n": 1946,
+          "benign": 1923,
+          "malicious": 23,
+          "malware_rate": 0.011819116135662899,
+          "average_precision_baseline": 0.011819116135662899,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              1914,
+              9
+            ],
+            [
+              23,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0046801872074883,
+          "roc_auc": 0.2918673268669877,
+          "average_precision": 0.02217298965088186,
+          "oracle_tpr_at_fpr_1pct": 0.0,
+          "oracle_tpr_at_fpr_0_1pct": 0.0
+        }
+      },
+      "omitted_captures": [],
+      "per_family": {
+        "benign": {
+          "n": 452,
+          "benign": 452,
+          "malicious": 0,
+          "malware_rate": 0.0,
+          "average_precision_baseline": 0.0,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              407,
+              45
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.09955752212389381,
+          "roc_auc": null,
+          "average_precision": null,
+          "oracle_tpr_at_fpr_1pct": null,
+          "oracle_tpr_at_fpr_0_1pct": null
+        },
+        "Mirai": {
+          "n": 1946,
+          "benign": 1923,
+          "malicious": 23,
+          "malware_rate": 0.011819116135662899,
+          "average_precision_baseline": 0.011819116135662899,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              1914,
+              9
+            ],
+            [
+              23,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0046801872074883,
+          "roc_auc": 0.2918673268669877,
+          "average_precision": 0.02217298965088186,
+          "oracle_tpr_at_fpr_1pct": 0.0,
+          "oracle_tpr_at_fpr_0_1pct": 0.0
+        }
+      },
+      "macro_capture_fpr": 0.05211885466569105,
+      "macro_capture_recall": 0.0
+    }
+  },
+  "test_unknown": {
+    "n": 3587653,
+    "benign": 9071,
+    "malicious": 3578582,
+    "malware_rate": 0.9974716060889947,
+    "average_precision_baseline": 0.9974716060889947,
+    "threshold": 0.9947870969772339,
+    "confusion_at_threshold": [
+      [
+        9053,
+        18
+      ],
+      [
+        3578555,
+        27
+      ]
+    ],
+    "precision": 0.6,
+    "recall": 7.544887891349143e-06,
+    "f1": 1.5089586033973365e-05,
+    "fpr": 0.001984345717120494,
+    "roc_auc": 0.814768697990426,
+    "average_precision": 0.9987469975924367,
+    "oracle_tpr_at_fpr_1pct": 4.219548413310077e-05,
+    "oracle_tpr_at_fpr_0_1pct": 7.544887891349143e-06,
+    "prediction_seconds": 6.571786417000112,
+    "flows_per_second": 545917.4678469985,
+    "prediction_device": "cuda",
+    "per_capture": {
+      "CTU-Honeypot-Capture-7-1__Somfy-01": {
+        "family": "benign",
+        "n": 130,
+        "benign": 130,
+        "malicious": 0,
+        "malware_rate": 0.0,
+        "average_precision_baseline": 0.0,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            118,
+            12
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "fpr": 0.09230769230769231,
+        "roc_auc": null,
+        "average_precision": null,
+        "oracle_tpr_at_fpr_1pct": null,
+        "oracle_tpr_at_fpr_0_1pct": null
+      },
+      "CTU-IoT-Malware-Capture-20-1": {
+        "family": "Torii",
+        "n": 3209,
+        "benign": 3193,
+        "malicious": 16,
+        "malware_rate": 0.004985976939856653,
+        "average_precision_baseline": 0.004985976939856653,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            3193,
+            0
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.0625,
+        "f1": 0.11764705882352941,
+        "fpr": 0.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "oracle_tpr_at_fpr_1pct": 1.0,
+        "oracle_tpr_at_fpr_0_1pct": 1.0
+      },
+      "CTU-IoT-Malware-Capture-21-1": {
+        "family": "Torii",
+        "n": 3286,
+        "benign": 3272,
+        "malicious": 14,
+        "malware_rate": 0.00426049908703591,
+        "average_precision_baseline": 0.00426049908703591,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            3272,
+            0
+          ],
+          [
+            14,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "roc_auc": 0.9999126790080335,
+        "average_precision": 0.9786891679748823,
+        "oracle_tpr_at_fpr_1pct": 1.0,
+        "oracle_tpr_at_fpr_0_1pct": 1.0
+      },
+      "CTU-IoT-Malware-Capture-60-1": {
+        "family": "Gagfyt",
+        "n": 3581028,
+        "benign": 2476,
+        "malicious": 3578552,
+        "malware_rate": 0.9993085784305512,
+        "average_precision_baseline": 0.9993085784305512,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            2470,
+            6
+          ],
+          [
+            3578526,
+            26
+          ]
+        ],
+        "precision": 0.8125,
+        "recall": 7.265508507351577e-06,
+        "f1": 1.4530887077123242e-05,
+        "fpr": 0.0024232633279483036,
+        "roc_auc": 0.9382822102708696,
+        "average_precision": 0.9995971810430604,
+        "oracle_tpr_at_fpr_1pct": 3.3812558822674645e-05,
+        "oracle_tpr_at_fpr_0_1pct": 0.0
+      }
+    },
+    "per_family": {
+      "benign": {
+        "n": 130,
+        "benign": 130,
+        "malicious": 0,
+        "malware_rate": 0.0,
+        "average_precision_baseline": 0.0,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            118,
+            12
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "fpr": 0.09230769230769231,
+        "roc_auc": null,
+        "average_precision": null,
+        "oracle_tpr_at_fpr_1pct": null,
+        "oracle_tpr_at_fpr_0_1pct": null
+      },
+      "Torii": {
+        "n": 6495,
+        "benign": 6465,
+        "malicious": 30,
+        "malware_rate": 0.004618937644341801,
+        "average_precision_baseline": 0.004618937644341801,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            6465,
+            0
+          ],
+          [
+            29,
+            1
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.03333333333333333,
+        "f1": 0.06451612903225806,
+        "fpr": 0.0,
+        "roc_auc": 0.999969064191802,
+        "average_precision": 0.9929570994105662,
+        "oracle_tpr_at_fpr_1pct": 1.0,
+        "oracle_tpr_at_fpr_0_1pct": 1.0
+      },
+      "Gagfyt": {
+        "n": 3581028,
+        "benign": 2476,
+        "malicious": 3578552,
+        "malware_rate": 0.9993085784305512,
+        "average_precision_baseline": 0.9993085784305512,
+        "threshold": 0.9947870969772339,
+        "confusion_at_threshold": [
+          [
+            2470,
+            6
+          ],
+          [
+            3578526,
+            26
+          ]
+        ],
+        "precision": 0.8125,
+        "recall": 7.265508507351577e-06,
+        "f1": 1.4530887077123242e-05,
+        "fpr": 0.0024232633279483036,
+        "roc_auc": 0.9382822102708696,
+        "average_precision": 0.9995971810430604,
+        "oracle_tpr_at_fpr_1pct": 3.3812558822674645e-05,
+        "oracle_tpr_at_fpr_0_1pct": 0.0
+      }
+    },
+    "macro_capture_fpr": 0.023682738908910154,
+    "macro_capture_recall": 0.02083575516950245,
+    "benign_majority": {
+      "available": true,
+      "n": 9162,
+      "benign": 9071,
+      "malicious": 91,
+      "malware_rate": 0.0099323291857673,
+      "average_precision_baseline": 0.0099323291857673,
+      "threshold": 0.9947870969772339,
+      "confusion_at_threshold": [
+        [
+          9053,
+          18
+        ],
+        [
+          91,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.001984345717120494,
+      "roc_auc": 0.8215445672175912,
+      "average_precision": 0.03982804071668208,
+      "oracle_tpr_at_fpr_1pct": 0.0,
+      "oracle_tpr_at_fpr_0_1pct": 0.0,
+      "sampling": "all_benign_uniform_malicious_without_replacement",
+      "seed": 42,
+      "maximum_malware_rate": 0.01,
+      "row_indices_sha256": "5ea6754cb2b2d3bffffc7fbcf53e24d17e68888eaf86ba46ba0b4f200cd48e5c",
+      "per_capture": {
+        "CTU-Honeypot-Capture-7-1__Somfy-01": {
+          "family": "benign",
+          "n": 130,
+          "benign": 130,
+          "malicious": 0,
+          "malware_rate": 0.0,
+          "average_precision_baseline": 0.0,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              118,
+              12
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.09230769230769231,
+          "roc_auc": null,
+          "average_precision": null,
+          "oracle_tpr_at_fpr_1pct": null,
+          "oracle_tpr_at_fpr_0_1pct": null
+        },
+        "CTU-IoT-Malware-Capture-20-1": {
+          "family": "Torii",
+          "n": 3193,
+          "benign": 3193,
+          "malicious": 0,
+          "malware_rate": 0.0,
+          "average_precision_baseline": 0.0,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              3193,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "roc_auc": null,
+          "average_precision": null,
+          "oracle_tpr_at_fpr_1pct": null,
+          "oracle_tpr_at_fpr_0_1pct": null
+        },
+        "CTU-IoT-Malware-Capture-21-1": {
+          "family": "Torii",
+          "n": 3272,
+          "benign": 3272,
+          "malicious": 0,
+          "malware_rate": 0.0,
+          "average_precision_baseline": 0.0,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              3272,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "roc_auc": null,
+          "average_precision": null,
+          "oracle_tpr_at_fpr_1pct": null,
+          "oracle_tpr_at_fpr_0_1pct": null
+        },
+        "CTU-IoT-Malware-Capture-60-1": {
+          "family": "Gagfyt",
+          "n": 2567,
+          "benign": 2476,
+          "malicious": 91,
+          "malware_rate": 0.03544994156603039,
+          "average_precision_baseline": 0.03544994156603039,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              2470,
+              6
+            ],
+            [
+              91,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0024232633279483036,
+          "roc_auc": 0.9383310550515721,
+          "average_precision": 0.21737749209509033,
+          "oracle_tpr_at_fpr_1pct": 0.0,
+          "oracle_tpr_at_fpr_0_1pct": 0.0
+        }
+      },
+      "omitted_captures": [],
+      "per_family": {
+        "benign": {
+          "n": 130,
+          "benign": 130,
+          "malicious": 0,
+          "malware_rate": 0.0,
+          "average_precision_baseline": 0.0,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              118,
+              12
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.09230769230769231,
+          "roc_auc": null,
+          "average_precision": null,
+          "oracle_tpr_at_fpr_1pct": null,
+          "oracle_tpr_at_fpr_0_1pct": null
+        },
+        "Torii": {
+          "n": 6465,
+          "benign": 6465,
+          "malicious": 0,
+          "malware_rate": 0.0,
+          "average_precision_baseline": 0.0,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              6465,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "roc_auc": null,
+          "average_precision": null,
+          "oracle_tpr_at_fpr_1pct": null,
+          "oracle_tpr_at_fpr_0_1pct": null
+        },
+        "Gagfyt": {
+          "n": 2567,
+          "benign": 2476,
+          "malicious": 91,
+          "malware_rate": 0.03544994156603039,
+          "average_precision_baseline": 0.03544994156603039,
+          "threshold": 0.9947870969772339,
+          "confusion_at_threshold": [
+            [
+              2470,
+              6
+            ],
+            [
+              91,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0024232633279483036,
+          "roc_auc": 0.9383310550515721,
+          "average_precision": 0.21737749209509033,
+          "oracle_tpr_at_fpr_1pct": 0.0,
+          "oracle_tpr_at_fpr_0_1pct": 0.0
+        }
+      },
+      "macro_capture_fpr": 0.023682738908910154,
+      "macro_capture_recall": 0.0
+    }
+  }
+}

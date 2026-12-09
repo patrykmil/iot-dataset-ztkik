@@ -117,6 +117,22 @@ class ParserTests(unittest.TestCase):
             self.assertEqual(result[CAPTURE]["flows"], 1)
             self.assertEqual(len(pd.read_parquet(root / "parquet" / f"{CAPTURE}.parquet")), 1)
 
+    def test_current_parquet_is_not_reconverted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / CAPTURE / "conn.log.labeled"
+            source.parent.mkdir()
+            source.write_text(zeek_text([zeek_row()]))
+            with patch.object(C, "MANIFEST_PATH", root / "manifest.json"), \
+                    patch.object(C, "PARQUET_DIR", root / "parquet"), \
+                    patch("sys.argv", ["featurize.py", str(source)]):
+                main()
+                with patch("featurize.convert", side_effect=AssertionError("nie powinno reconwertować")):
+                    main()
+                json.loads((root / "manifest.json").read_text()).pop(CAPTURE)
+                (root / "manifest.json").write_text("{}")
+                main()
+
 
 if __name__ == "__main__":
     unittest.main()

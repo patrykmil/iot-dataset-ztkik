@@ -3,5 +3,8 @@ __pycache__/
 artifacts/parquet/
 artifacts/*.parquet
 raw/
+data/
+.results-backup/
+.logs-backup/
 pull.sh
 push.sh

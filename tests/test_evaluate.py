@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from evaluate import benign_majority_indices
+from metrics import benign_majority_indices
 
 
 class BenignMajorityTests(unittest.TestCase):

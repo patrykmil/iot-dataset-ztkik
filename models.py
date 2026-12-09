@@ -18,17 +18,17 @@ from data import FEATURES
 MODEL_NAMES = ("lightgbm", "logistic", "mlp")
 
 
-def make_preprocessor():
-    counts = [col for col in C.NUMERIC if col not in ("orig_p", "resp_p")]
-    return ColumnTransformer(
-        [
-            ("counts", make_pipeline(FunctionTransformer(np.log1p), StandardScaler()), counts),
-            ("ports", StandardScaler(), ["orig_p", "resp_p"]),
-            # shortcut: najwyżej 256 kategorii na cechę; zwiększ po analizie utraty informacji w history.
-            ("categories", OneHotEncoder(handle_unknown="infrequent_if_exist", max_categories=256, dtype=np.float32), C.CATEGORICAL),
-        ],
-        sparse_threshold=1.0,
-    )
+def make_preprocessor(categorical=None, numeric=None):
+    categorical = C.CATEGORICAL if categorical is None else categorical
+    numeric = C.NUMERIC if numeric is None else numeric
+    ports = [col for col in ("orig_p", "resp_p") if col in numeric]
+    counts = [col for col in numeric if col not in ports]
+    transformers = [("counts", make_pipeline(FunctionTransformer(np.log1p), StandardScaler()), counts)]
+    if ports:
+        transformers.append(("ports", StandardScaler(), ports))
+    # shortcut: najwyżej 256 kategorii na cechę; zwiększ po analizie utraty informacji w history.
+    transformers.append(("categories", OneHotEncoder(handle_unknown="infrequent_if_exist", max_categories=256, dtype=np.float32), categorical))
+    return ColumnTransformer(transformers, sparse_threshold=1.0)
 
 
 def positive_weight(y):
@@ -38,27 +38,28 @@ def positive_weight(y):
     return float(counts[0] / counts[1])
 
 
-def categorical_frame(X, categories=None):
-    X = X[FEATURES].copy()
-    for col in C.CATEGORICAL:
+def categorical_frame(X, categories=None, features=None, categorical=None):
+    X = X[FEATURES if features is None else features].copy()
+    for col in C.CATEGORICAL if categorical is None else categorical:
         X[col] = X[col].astype("category") if categories is None else X[col].astype(
             pd.CategoricalDtype(categories=categories[col])
         )
     return X
 
 
-def train_lightgbm(Xf, yf, Xv, yv, device, directory):
+def train_lightgbm(Xf, yf, Xv, yv, device, directory, features=None, categorical=None):
     import lightgbm as lgb
 
-    Xf = categorical_frame(Xf)
-    categories = {col: Xf[col].cat.categories.tolist() for col in C.CATEGORICAL}
-    Xv = categorical_frame(Xv, categories)
+    categorical = C.CATEGORICAL if categorical is None else categorical
+    Xf = categorical_frame(Xf, features=features, categorical=categorical)
+    categories = {col: Xf[col].cat.categories.tolist() for col in categorical}
+    Xv = categorical_frame(Xv, categories, features, categorical)
     weight = positive_weight(yf)
     params = {**C.LGBM_PARAMS, "device_type": device}
     if device == "cuda":
         params["gpu_device_id"] = 0
     # Wagi wierszy omijają błędne indeksowanie wag klas w backendzie CUDA LightGBM 4.7.0.
-    fit = lgb.Dataset(Xf, label=yf, weight=np.where(yf == 1, weight, 1.0), categorical_feature=C.CATEGORICAL)
+    fit = lgb.Dataset(Xf, label=yf, weight=np.where(yf == 1, weight, 1.0), categorical_feature=categorical)
     valid = lgb.Dataset(Xv, label=yv, reference=fit)
     try:
         model = lgb.train(
@@ -200,9 +201,9 @@ def load_model(name, directory, metadata, device):
     return model.to(device)
 
 
-def predict(name, model, X, metadata, preprocessor=None, device="cpu"):
+def predict(name, model, X, metadata, preprocessor=None, device="cpu", features=None, categorical=None):
     if name == "lightgbm":
-        return model.predict(categorical_frame(X, metadata["categories"]), num_threads=C.THREADS)
+        return model.predict(categorical_frame(X, metadata["categories"], features, categorical), num_threads=C.THREADS)
     X = preprocessor.transform(X).astype(np.float32)
     if name == "logistic":
         return model.predict_proba(X)[:, 1]

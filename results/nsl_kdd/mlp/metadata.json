@@ -1,0 +1,41 @@
+{
+  "experiment_id": "f1ad1ae3f6874acb9e6725cd7f35fbed",
+  "model": "mlp",
+  "training_device": "cuda",
+  "training_seconds": 6.63835938199918,
+  "threshold": 0.13793255388736725,
+  "validation": {
+    "n": 25195,
+    "benign": 13469,
+    "malicious": 11726,
+    "malware_rate": 0.46540980353244693,
+    "average_precision_baseline": 0.46540980353244693,
+    "threshold": 0.13793255388736725,
+    "confusion_at_threshold": [
+      [
+        13366,
+        103
+      ],
+      [
+        16,
+        11710
+      ]
+    ],
+    "precision": 0.9912807923474138,
+    "recall": 0.9986355108306327,
+    "f1": 0.9949445600917626,
+    "fpr": 0.007647189843343975,
+    "roc_auc": 0.9999110090983208,
+    "average_precision": 0.9999068372053244,
+    "oracle_tpr_at_fpr_1pct": 0.9986355108306327,
+    "oracle_tpr_at_fpr_0_1pct": 0.9943714821763602
+  },
+  "hidden": [
+    64,
+    32
+  ],
+  "learning_rate": 0.001,
+  "batch_size": 4096,
+  "positive_weight": 1.1486013986013985,
+  "best_epoch": 30
+}

@@ -231,6 +231,13 @@ def capture_name(path):
     raise ValueError(f"Nie można ustalić scenariusza dla {path}; umieść plik w katalogu z nazwą capture'a")
 
 
+def is_current(path, out_path):
+    """Parquet jest aktualny, gdy powstał po źródle i ma schemat z detailed-label."""
+    if not out_path.exists() or out_path.stat().st_mtime < path.stat().st_mtime:
+        return False
+    return C.DETAILED_LABEL in pq.ParquetFile(out_path).schema_arrow.names
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("inputs", nargs="*", help="istniejące conn.log.labeled lub katalogi")
@@ -260,7 +267,11 @@ def main():
     if len({capture for _, capture in jobs}) != len(jobs):
         raise ValueError("Kilka plików przypisanych do tego samego capture'a; usuń duplikaty lub nazwij części Somfy")
     for path, capture in jobs:
-        manifest[capture] = convert(path, capture, C.PARQUET_DIR / f"{capture}.parquet", args.limit)
+        out_path = C.PARQUET_DIR / f"{capture}.parquet"
+        if args.limit is None and capture in manifest and is_current(path, out_path):
+            print(f"{capture}: aktualny Parquet, pomijam", flush=True)
+            continue
+        manifest[capture] = convert(path, capture, out_path, args.limit)
         write_json(C.MANIFEST_PATH, manifest)
         print(f"{capture}: {manifest[capture]}", flush=True)
 

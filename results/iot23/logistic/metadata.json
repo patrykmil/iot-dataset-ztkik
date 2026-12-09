@@ -1,0 +1,42 @@
+{
+  "experiment_id": "ffc873b04bda49caafb7755eb4f3d13f",
+  "model": "logistic",
+  "training_device": "cpu",
+  "training_seconds": 3.1985178949980764,
+  "threshold": 0.9999872446060181,
+  "validation": {
+    "n": 20345,
+    "benign": 10319,
+    "malicious": 10026,
+    "malware_rate": 0.4927992135659867,
+    "average_precision_baseline": 0.4927992135659867,
+    "threshold": 0.9999872446060181,
+    "confusion_at_threshold": [
+      [
+        10311,
+        8
+      ],
+      [
+        9851,
+        175
+      ]
+    ],
+    "precision": 0.9562841530054644,
+    "recall": 0.017454617993217635,
+    "f1": 0.03428347536487413,
+    "fpr": 0.0007752689214071131,
+    "roc_auc": 0.5402773749584543,
+    "average_precision": 0.5822627416582208,
+    "oracle_tpr_at_fpr_1pct": 0.017454617993217635,
+    "oracle_tpr_at_fpr_0_1pct": 0.017454617993217635
+  },
+  "parameters": {
+    "loss": "log_loss",
+    "alpha": 0.0001,
+    "average": true,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "positive_weight": 0.5026297498513153,
+  "best_epoch": 1
+}

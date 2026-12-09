@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 class PipelineScriptTests(unittest.TestCase):
-    def run_pipeline(self, directory, fail_stage="", raw_state="present"):
+    def run_pipeline(self, directory, fail_stage="", raw_state="present", dataset=""):
         root = Path(directory) / "project with spaces"
         root.mkdir()
         shutil.copyfile(Path(__file__).resolve().parents[1] / "pipeline.sh", root / "pipeline.sh")
@@ -35,7 +35,10 @@ class PipelineScriptTests(unittest.TestCase):
         calls = Path(directory) / "calls.txt"
         env = {key: value for key, value in os.environ.items() if key not in ("DETECTOR_THREADS", "DETECTOR_RAW")}
         env.update({"PIPELINE_CALLS": str(calls), "PIPELINE_FAIL_STAGE": fail_stage})
-        result = subprocess.run(["bash", str(root / "pipeline.sh")], cwd=directory, env=env, capture_output=True, text=True)
+        result = subprocess.run(
+            ["bash", str(root / "pipeline.sh"), *([dataset] if dataset else [])],
+            cwd=directory, env=env, capture_output=True, text=True,
+        )
         return result, calls.read_text().splitlines()
 
     def test_default_pipeline_runs_all_stages_from_another_directory(self):
@@ -59,6 +62,12 @@ class PipelineScriptTests(unittest.TestCase):
                 result, calls = self.run_pipeline(directory, raw_state=state)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(calls, ["4|-u featurize.py --download", "4|-u train.py", "4|-u evaluate.py"])
+
+    def test_nsl_kdd_runs_the_nsl_experiment_and_forwards_arguments(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result, calls = self.run_pipeline(directory, dataset="nsl-kdd")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls, ["4|-u nsl.py"])
 
     def test_failed_download_stops_before_training(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,1026 @@
+{
+  "test": {
+    "n": 22544,
+    "benign": 9711,
+    "malicious": 12833,
+    "malware_rate": 0.5692423704755145,
+    "average_precision_baseline": 0.5692423704755145,
+    "threshold": 0.13793255388736725,
+    "confusion_at_threshold": [
+      [
+        8946,
+        765
+      ],
+      [
+        3651,
+        9182
+      ]
+    ],
+    "precision": 0.9230923896652257,
+    "recall": 0.7154991038728279,
+    "f1": 0.8061457418788411,
+    "fpr": 0.07877664504170528,
+    "roc_auc": 0.9185614135526776,
+    "average_precision": 0.9227049116259196,
+    "oracle_tpr_at_fpr_1pct": 0.37200966258863866,
+    "oracle_tpr_at_fpr_0_1pct": 0.0
+  },
+  "test_benign_majority": {
+    "available": true,
+    "n": 9809,
+    "benign": 9711,
+    "malicious": 98,
+    "malware_rate": 0.009990824752778061,
+    "average_precision_baseline": 0.009990824752778061,
+    "threshold": 0.13793255388736725,
+    "confusion_at_threshold": [
+      [
+        8946,
+        765
+      ],
+      [
+        25,
+        73
+      ]
+    ],
+    "precision": 0.08711217183770883,
+    "recall": 0.7448979591836735,
+    "f1": 0.15598290598290598,
+    "fpr": 0.07877664504170528,
+    "roc_auc": 0.9062629376742974,
+    "average_precision": 0.14450895991562734,
+    "oracle_tpr_at_fpr_1pct": 0.35714285714285715,
+    "oracle_tpr_at_fpr_0_1pct": 0.0,
+    "sampling": "all_benign_uniform_malicious_without_replacement",
+    "seed": 42,
+    "maximum_malware_rate": 0.01,
+    "row_indices_sha256": "cc6a5df5d1c8b7700282f00b9ac4398e6b1b661fe87c9ca0346cd5d450f3f05b"
+  },
+  "per_attack": {
+    "apache2": {
+      "n": 737,
+      "benign": 0,
+      "malicious": 737,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          652
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.8846675712347354,
+      "f1": 0.9388048956083513,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "back": {
+      "n": 359,
+      "benign": 0,
+      "malicious": 359,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          354
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.9860724233983287,
+      "f1": 0.9929873772791024,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "buffer_overflow": {
+      "n": 20,
+      "benign": 0,
+      "malicious": 20,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          14
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.8235294117647058,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "ftp_write": {
+      "n": 3,
+      "benign": 0,
+      "malicious": 3,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "guess_passwd": {
+      "n": 1231,
+      "benign": 0,
+      "malicious": 1231,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          1172,
+          59
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.0479285134037368,
+      "f1": 0.09147286821705426,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "httptunnel": {
+      "n": 133,
+      "benign": 0,
+      "malicious": 133,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          115,
+          18
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.13533834586466165,
+      "f1": 0.23841059602649006,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "imap": {
+      "n": 1,
+      "benign": 0,
+      "malicious": 1,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "ipsweep": {
+      "n": 141,
+      "benign": 0,
+      "malicious": 141,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          141
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "land": {
+      "n": 7,
+      "benign": 0,
+      "malicious": 7,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "loadmodule": {
+      "n": 2,
+      "benign": 0,
+      "malicious": 2,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "mailbomb": {
+      "n": 293,
+      "benign": 0,
+      "malicious": 293,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          289,
+          4
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.013651877133105802,
+      "f1": 0.026936026936026935,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "mscan": {
+      "n": 996,
+      "benign": 0,
+      "malicious": 996,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          368,
+          628
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.6305220883534136,
+      "f1": 0.7733990147783252,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "multihop": {
+      "n": 18,
+      "benign": 0,
+      "malicious": 18,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          14,
+          4
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.2222222222222222,
+      "f1": 0.36363636363636365,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "named": {
+      "n": 17,
+      "benign": 0,
+      "malicious": 17,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          13,
+          4
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.23529411764705882,
+      "f1": 0.38095238095238093,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "neptune": {
+      "n": 4657,
+      "benign": 0,
+      "malicious": 4657,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4654
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.9993558084603822,
+      "f1": 0.9996778004510793,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "nmap": {
+      "n": 73,
+      "benign": 0,
+      "malicious": 73,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          73
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "perl": {
+      "n": 2,
+      "benign": 0,
+      "malicious": 2,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "phf": {
+      "n": 2,
+      "benign": 0,
+      "malicious": 2,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "pod": {
+      "n": 41,
+      "benign": 0,
+      "malicious": 41,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          39
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.9512195121951219,
+      "f1": 0.975,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "portsweep": {
+      "n": 157,
+      "benign": 0,
+      "malicious": 157,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          157
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "processtable": {
+      "n": 685,
+      "benign": 0,
+      "malicious": 685,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          629,
+          56
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.08175182481751825,
+      "f1": 0.15114709851551958,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "ps": {
+      "n": 15,
+      "benign": 0,
+      "malicious": 15,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          11,
+          4
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.26666666666666666,
+      "f1": 0.42105263157894735,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "rootkit": {
+      "n": 13,
+      "benign": 0,
+      "malicious": 13,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.38461538461538464,
+      "f1": 0.5555555555555556,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "saint": {
+      "n": 319,
+      "benign": 0,
+      "malicious": 319,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          313
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.9811912225705329,
+      "f1": 0.990506329113924,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "satan": {
+      "n": 735,
+      "benign": 0,
+      "malicious": 735,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          733
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.9972789115646259,
+      "f1": 0.9986376021798365,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "sendmail": {
+      "n": 14,
+      "benign": 0,
+      "malicious": 14,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.07142857142857142,
+      "f1": 0.13333333333333333,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "smurf": {
+      "n": 665,
+      "benign": 0,
+      "malicious": 665,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          665
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "snmpgetattack": {
+      "n": 178,
+      "benign": 0,
+      "malicious": 178,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          178,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "snmpguess": {
+      "n": 331,
+      "benign": 0,
+      "malicious": 331,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          329,
+          2
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.006042296072507553,
+      "f1": 0.012012012012012012,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "sqlattack": {
+      "n": 2,
+      "benign": 0,
+      "malicious": 2,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "teardrop": {
+      "n": 12,
+      "benign": 0,
+      "malicious": 12,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "udpstorm": {
+      "n": 2,
+      "benign": 0,
+      "malicious": 2,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "warezmaster": {
+      "n": 944,
+      "benign": 0,
+      "malicious": 944,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          379,
+          565
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.5985169491525424,
+      "f1": 0.7488402915838304,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "worm": {
+      "n": 2,
+      "benign": 0,
+      "malicious": 2,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "xlock": {
+      "n": 9,
+      "benign": 0,
+      "malicious": 9,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "xsnoop": {
+      "n": 4,
+      "benign": 0,
+      "malicious": 4,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    },
+    "xterm": {
+      "n": 13,
+      "benign": 0,
+      "malicious": 13,
+      "malware_rate": 1.0,
+      "average_precision_baseline": 1.0,
+      "threshold": 0.13793255388736725,
+      "confusion_at_threshold": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.6153846153846154,
+      "f1": 0.7619047619047619,
+      "fpr": null,
+      "roc_auc": null,
+      "average_precision": null,
+      "oracle_tpr_at_fpr_1pct": null,
+      "oracle_tpr_at_fpr_0_1pct": null
+    }
+  },
+  "prediction_seconds": 0.05936730699977488,
+  "flows_per_second": 379737.62225875404,
+  "prediction_device": "cuda"
+}
