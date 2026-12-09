@@ -258,7 +258,9 @@ Nie uruchamiaj kilku eksperymentów jednocześnie w tym samym katalogu artifacts
 Ukończony przebieg rozwojowy v3 i jego ograniczenia opisano w
 [`results/data_v3_20261107_01/README.md`](results/data_v3_20261107_01/README.md).
 Modele i raporty tego przebiegu są w `results/data_v3_20261107_01/artifacts/`;
-dotychczasowe `artifacts/` nie zostało nadpisane.
+dotychczasowe `artifacts/` nie zostało nadpisane. Kolejny przebieg v4 ze
+zrównoważoną walidacją i progiem per capture opisano w
+[`results/v4_balanced_20261130_01/README.md`](results/v4_balanced_20261130_01/README.md).
 
 ```text
 artifacts/experiment.json          # podział, seed, liczebności, wersje, fingerprint próbki
