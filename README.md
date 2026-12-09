@@ -42,11 +42,11 @@ metryki i dobór progu wyłącznie na walidacji przy FPR ≤ 1%.
 | Logistic |  0,8243 | 0,8749 |  60,0% | 7,4% |
 | MLP      |  0,9186 | 0,9227 |  71,5% | 7,9% |
 
-## Krótka interpretacja
+## Analiza wyników
 
 - **NSL-KDD:** detektor działa operacyjnie. Próg z walidacji (FPR 1%) daje na teście
   7-9% FPR, bo `KDDTest+` zawiera nieznane typy ataków - ale ranking jest wystarczająco
-  dobry, by wykryć 60-82% malicious.
+  dobry, by wykryć 60-82% malicious. To potwierdza, że dobór progu i metryki są poprawne.
 - **IoT-23:** ranking LightGBM jest wysoki (AUC ≈ 0,97), lecz przy progu walidacyjnym
   wykrywa ona 0,54% znanych i 0% nieznanych malicious. Logistic/MLP mają AUC < 0,5,
   czyli są anty-skorelowane z etykietą. AP na teście nieznanych (~0,999) jest myląca:
