@@ -3,7 +3,6 @@
 import threadcap  # noqa: F401  MUSI być pierwsze
 import argparse
 import gc
-import hashlib
 import json
 import time
 
@@ -18,7 +17,7 @@ from sklearn.metrics import precision_recall_curve, roc_curve
 
 import config as C
 from data import FEATURES, capture_batches, file_signature, validate_split, write_json
-from metrics import benign_majority_indices, score_metrics
+from metrics import benign_majority_indices, majority_summary, score_metrics
 from models import load_model, predict, torch_runtime
 
 
@@ -82,10 +81,7 @@ def evaluate_subset(name, model, metadata, captures, families, preprocessor, dev
             selected_family_y.setdefault(family, []).append(cy)
             selected_family_p.setdefault(family, []).append(cp)
         majority = {
-            "available": True, **score_metrics(y[indices], p[indices], metadata["threshold"]),
-            "sampling": "all_benign_uniform_malicious_without_replacement", "seed": seed,
-            "maximum_malware_rate": 1 / (benign_per_malicious + 1),
-            "row_indices_sha256": hashlib.sha256(indices.astype("<i8").tobytes()).hexdigest(),
+            **majority_summary(indices, y, p, metadata["threshold"], benign_per_malicious, seed),
             "per_capture": selected_capture, "omitted_captures": omitted,
             "per_family": {
                 family: score_metrics(np.concatenate(selected_family_y[family]), np.concatenate(selected_family_p[family]), metadata["threshold"])
@@ -125,7 +121,7 @@ def main():
         metadata = json.loads((directory / "metadata.json").read_text())
         if metadata["experiment_id"] != experiment["id"]:
             raise ValueError(f"{name}: model pochodzi z innego/przerwanego eksperymentu; powtórz trening")
-        model = load_model(name, directory, metadata, args.device)
+        model = load_model(name, directory, args.device)
         model_results = {}
         for subset in figures:
             metrics, curves = evaluate_subset(

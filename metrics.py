@@ -1,6 +1,8 @@
 """Próg wybieramy na walidacji; metryki testu nie zmieniają progu."""
 
 import threadcap  # noqa: F401
+import hashlib
+
 import numpy as np
 from sklearn.metrics import average_precision_score, confusion_matrix, roc_auc_score, roc_curve
 
@@ -111,3 +113,12 @@ def score_metrics(y, proba, threshold):
         for target, key in ((0.01, "oracle_tpr_at_fpr_1pct"), (0.001, "oracle_tpr_at_fpr_0_1pct")):
             result[key] = float(tpr[fpr <= target].max())
     return result
+
+
+def majority_summary(indices, y, proba, threshold, ratio=C.BENIGN_PER_MALICIOUS, seed=C.SEED):
+    return {
+        "available": True, **score_metrics(y[indices], proba[indices], threshold),
+        "sampling": "all_benign_uniform_malicious_without_replacement", "seed": seed,
+        "maximum_malware_rate": 1 / (ratio + 1),
+        "row_indices_sha256": hashlib.sha256(indices.astype("<i8").tobytes()).hexdigest(),
+    }

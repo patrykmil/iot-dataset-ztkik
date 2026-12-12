@@ -42,7 +42,7 @@ class PreprocessingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, patch.object(C, "LOGISTIC_EPOCHS", 2):
             model, metadata = train_logistic(X, y, X, y, Path(directory))
             expected = predict("logistic", model, frame, metadata, processor)
-            loaded = load_model("logistic", Path(directory), metadata, "cpu")
+            loaded = load_model("logistic", Path(directory), "cpu")
             np.testing.assert_allclose(expected, predict("logistic", loaded, frame, metadata, processor))
             self.assertTrue(((expected >= 0) & (expected <= 1)).all())
 
@@ -66,7 +66,7 @@ class LightGBMTests(unittest.TestCase):
             self.assertAlmostEqual(metadata["positive_weight"], 1 / 9)
             p = predict("lightgbm", model, frame, metadata)
             self.assertGreater(p[y == 1].min(), p[y == 0].max())
-            restored = load_model("lightgbm", Path(directory), metadata, "cpu")
+            restored = load_model("lightgbm", Path(directory), "cpu")
             np.testing.assert_allclose(p, predict("lightgbm", restored, frame, metadata))
 
     def test_constant_model_is_rejected_before_saving(self):

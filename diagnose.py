@@ -73,13 +73,16 @@ def main():
         shutil.copy2(C.ROOT / "pipeline.log", snapshot / "pipeline.log")
 
     cap = experiment["sampling"]["cap_per_capture"]
-    print(f"Odtwarzam oryginalne próbki: cap={cap}", flush=True)
+    valid_cap = experiment["sampling"]["validation_cap_per_capture"]
+    print(f"Odtwarzam oryginalne próbki: cap={cap}, valid_cap={valid_cap}", flush=True)
     balance = experiment["sampling"]["method"] == "class_behavior_priority_reservoir"
     Xf, yf, fit_info = load_sample(experiment["split"]["train"], cap, balance=balance)
-    Xv, yv, valid_info = load_sample(experiment["split"]["valid"], cap, balance=False)
+    Xv, yv, valid_info = load_sample(experiment["split"]["valid"], valid_cap, balance=balance)
     # Samokontrola: oba backendy dostają dokładnie wiersze oryginalnego eksperymentu.
-    assert fit_info == experiment["sampling"]["train"], "inna próbka treningowa"
-    assert valid_info == experiment["sampling"]["valid"], "inna próbka walidacyjna"
+    if fit_info != experiment["sampling"]["train"]:
+        raise ValueError("inna próbka treningowa")
+    if valid_info != experiment["sampling"]["valid"]:
+        raise ValueError("inna próbka walidacyjna")
     joblib.dump((Xf, yf, Xv, yv), output / "samples.joblib")
     report = {
         "experiment_id": experiment["id"], "cap_per_capture": cap,
@@ -95,7 +98,7 @@ def main():
         metadata = json.loads((snapshot / name / "metadata.json").read_text())
         if metadata["experiment_id"] != experiment["id"]:
             raise ValueError(f"model {name} pochodzi z innego eksperymentu")
-        model = load_model(name, snapshot / name, metadata, "cpu")
+        model = load_model(name, snapshot / name, "cpu")
         model_report = {}
         for subset, X, y in (("train", Xf, yf), ("valid", Xv, yv)):
             p = predict(name, model, X, metadata, processor, "cpu")
@@ -117,7 +120,7 @@ def main():
             "trees": model.num_trees(),
             "leaves": [tree["num_leaves"] for tree in model.dump_model()["tree_info"]],
         }
-        reloaded = load_model("lightgbm", directory, details, "cpu")
+        reloaded = load_model("lightgbm", directory, "cpu")
         np.testing.assert_allclose(p, predict("lightgbm", reloaded, Xv, details))
         report["lightgbm_backends"][device] = result
         write_json(output / "diagnostics.json", report)
@@ -131,7 +134,7 @@ def main():
             capture_report = {"subset": subset, "sampling": info, "features": distribution(frame, y), "models": {}}
             for name in experiment["models"]:
                 metadata = json.loads((snapshot / name / "metadata.json").read_text())
-                model = load_model(name, snapshot / name, metadata, "cpu")
+                model = load_model(name, snapshot / name, "cpu")
                 p = predict(name, model, frame, metadata, processor, "cpu")
                 capture_report["models"][name] = scores(y, p, metadata["threshold"])
             report["test_capture_samples"][capture] = capture_report

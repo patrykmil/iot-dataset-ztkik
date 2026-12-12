@@ -22,7 +22,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--models", nargs="+", choices=MODEL_NAMES, default=list(MODEL_NAMES))
     ap.add_argument("--device", choices=["cuda", "cpu"], default="cuda", help="LightGBM i MLP; logistic zawsze CPU")
-    ap.add_argument("--cap-per-capture", type=int, default=C.CAP_PER_CAPTURE, help="limit wspólnych próbek train i valid")
+    ap.add_argument("--cap-per-capture", type=int, default=C.CAP_PER_CAPTURE, help="limit próbek treningu; walidacja ma stały limit")
     args = ap.parse_args()
     if args.cap_per_capture < 2 or len(set(args.models)) != len(args.models):
         ap.error("limit musi być >= 2, modele nie mogą się powtarzać")

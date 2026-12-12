@@ -1,7 +1,7 @@
 """Eksperyment NSL-KDD: te same trzy modele, metryki i dobór progu co IoT-23.
 
-Podział: KDDTrain+ 80/20 (stratyfikowany) na trening i walidację, KDDTest+ jako
-pełny test. Próg wybieramy wyłącznie na walidacji, przy globalnym FPR <= target.
+KDDTrain+ 80/20 (stratyfikowany) na trening i walidację, KDDTest+ jako pełny test;
+próg wybieramy wyłącznie na walidacji przy globalnym FPR <= target.
 """
 
 import threadcap  # noqa: F401  MUSI być pierwsze
@@ -27,7 +27,7 @@ from sklearn.model_selection import train_test_split
 import config as C
 from data import write_json
 from datasets.nsl_kdd import CATEGORICAL, COLUMNS, EXPECTED_ROWS, FEATURES, NUMERIC, SOURCES, VALID_FRACTION
-from metrics import benign_majority_indices, pick_threshold, score_metrics
+from metrics import benign_majority_indices, majority_summary, pick_threshold, score_metrics
 from models import MODEL_NAMES, make_preprocessor, predict, torch_runtime, train_lightgbm, train_logistic, train_mlp
 
 ROOT = Path(__file__).resolve().parent
@@ -93,12 +93,7 @@ def majority_result(y, proba, threshold):
     indices = benign_majority_indices(y, C.BENIGN_PER_MALICIOUS, C.SEED)
     if indices is None:
         return {"available": False, "reason": "za mało benign lub brak malicious; nie powielamy wierszy"}
-    return {
-        "available": True, **score_metrics(y[indices], proba[indices], threshold),
-        "sampling": "all_benign_uniform_malicious_without_replacement", "seed": C.SEED,
-        "maximum_malware_rate": 1 / (C.BENIGN_PER_MALICIOUS + 1),
-        "row_indices_sha256": hashlib.sha256(indices.astype("<i8").tobytes()).hexdigest(),
-    }
+    return majority_summary(indices, y, proba, threshold)
 
 
 def main():
@@ -116,10 +111,10 @@ def main():
         torch_runtime(args.device)
 
     ensure_data()
+    files = {name: {"sha256": sha256(DATA_DIR / name), "rows": sum(1 for _ in (DATA_DIR / name).open())} for name in SOURCES}
     for name, expected in EXPECTED_ROWS.items():
-        rows = sum(1 for _ in (DATA_DIR / name).open())
-        if rows != expected:
-            raise ValueError(f"{name}: {rows} wierszy, oczekiwano {expected}; usuń plik i pobierz ponownie")
+        if files[name]["rows"] != expected:
+            raise ValueError(f"{name}: {files[name]['rows']} wierszy, oczekiwano {expected}; usuń plik i pobierz ponownie")
 
     train_df, train_y, _ = read(DATA_DIR / "KDDTrain+.txt")
     test_df, test_y, test_attack = read(DATA_DIR / "KDDTest+.txt")
@@ -137,7 +132,6 @@ def main():
     for model, package in (("lightgbm", "lightgbm"), ("mlp", "torch")):
         if model in args.models:
             versions[package] = importlib.metadata.version(package)
-    files = {name: {"sha256": sha256(DATA_DIR / name), "rows": sum(1 for _ in (DATA_DIR / name).open())} for name in SOURCES}
     experiment = {
         "id": experiment_id, "status": "running", "dataset": "nsl-kdd", "models": args.models,
         "device": args.device, "seed": C.SEED, "threads": C.THREADS, "target_fpr": args.target_fpr,

@@ -1,7 +1,6 @@
 """Cap wątków. MUSI być importowany jako PIERWSZA linia skryptu, przed
-pandas/sklearn/lightgbm — te inicjalizują pule wątków już przy imporcie
-(tyle co rdzeni), a późniejsze ustawianie env niczego nie cofa.
-Torus: ulimit -u=100 przy 32 rdzeniach -> bez tego libgomp EAGAIN.
+pandas/sklearn/lightgbm: te tworzą pule wątków już przy imporcie, więc późniejsze
+ustawianie env nic nie cofa (Torus: ulimit -u=100 przy 32 rdzeniach -> EAGAIN).
 
 Nadpisanie bez zmian kodu: DETECTOR_THREADS=4 python train.py
 """
@@ -23,4 +22,4 @@ try:
     pa.set_cpu_count(THREADS)
     pa.set_io_thread_count(THREADS)
 except ImportError:
-    pass  # ścieżki bez pyarrow
+    pass

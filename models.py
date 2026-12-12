@@ -41,9 +41,7 @@ def positive_weight(y):
 def categorical_frame(X, categories=None, features=None, categorical=None):
     X = X[FEATURES if features is None else features].copy()
     for col in C.CATEGORICAL if categorical is None else categorical:
-        X[col] = X[col].astype("category") if categories is None else X[col].astype(
-            pd.CategoricalDtype(categories=categories[col])
-        )
+        X[col] = X[col].astype("category") if categories is None else pd.Categorical(X[col]).set_categories(categories[col])
     return X
 
 
@@ -184,7 +182,7 @@ def train_mlp(Xf, yf, Xv, yv, device, directory):
     }
 
 
-def load_model(name, directory, metadata, device):
+def load_model(name, directory, device):
     if name == "lightgbm":
         import lightgbm as lgb
 
