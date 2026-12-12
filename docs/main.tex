@@ -1,0 +1,198 @@
+\documentclass[12pt]{report}
+
+\usepackage{booktabs}
+\input{settings}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+\begin{document}
+
+Patryk Miler, Paweł Mączałowski, Sebastian Mondel
+
+{\Large\bfseries Analiza ruchu sieciowego\par}
+
+\section*{Opis projektu}
+
+Projekt dotyczy detekcji złośliwego ruchu sieciowego.
+Głównym zbiorem był IoT-23. Zawiera on etykietowane przepływy z sieci z urządzeniami IoT.
+Porównano trzy klasyfikatory: LightGBM, regresję logistyczną i MLP.
+Klasy to Benign oraz Malicious.
+
+Wszystkie modele przechodzą ten sam protokół.
+Próg decyzyjny wybieramy tylko na zbiorze walidacyjnym, przy FPR nie większym niż 1\%.
+
+Wyniki dla IoT-23 były niezadowalające.
+Aby sprawdzić, czy przyczyna leży w kodzie czy w danych, dodano drugi zbiór.
+Jest to NSL-KDD. Pełni rolę kontrolną.
+
+\section*{Środowisko}
+
+\begin{itemize}
+    \item Obliczenia wykonano na torusie z kartą NVIDIA L4.
+    \item Użyto Pythona w wirtualnym środowisku. Pakiety to numpy, pandas, pyarrow, scikit-learn, lightgbm w wersji 4.7.0, matplotlib oraz joblib.
+    \item MLP trenowano w PyTorchu z CUDA. Pozostałe modele trenowano na CPU lub CUDA.
+    \item Dane IoT-23 to około 44 GB surowych logów Zeek. Przetworzone cechy zapisano w formacie Parquet.
+    \item Dane NSL-KDD pobrano z publicznego repozytorium.
+    \item Napisano 45 testów jednostkowych. Wszystkie przeszły.
+\end{itemize}
+
+\section*{Wykonanie}
+
+\subsection*{Przygotowanie danych}
+
+IoT-23 składa się z 23 scenariuszy.
+Dla każdego przepływu wyciągnięto cechy z logów Zeek.
+Należą do nich protokół, porty, liczba bajtów i pakietów oraz stan połączenia.
+Adresów IP nie użyto.
+Etykieta szczegółowa opisuje rodzaj ataku, ale nie jest cechą modelu.
+
+Podział jest grupowany według scenariuszy.
+Jeden scenariusz trafia tylko do jednego zbioru.
+Rodziny Torii i Gagfyt zostawiono jako test nieznanych ataków.
+W treningu znalazło się 280582 przepływów benign i 558228 przepływów malicious.
+Walidacja miała 10319 przepływów benign oraz 10026 malicious.
+
+NSL-KDD wykorzystuje pliki KDDTrain+ i KDDTest+.
+Pierwszy podzielono w stosunku 80 do 20 na trening i walidację.
+Drugi użyto w całości jako test.
+Zawiera on typy ataków nieobecne w treningu.
+
+\subsection*{Trening}
+
+Dla obu zbiorów wytrenowano te same trzy modele.
+MLP ma warstwy o rozmiarach 64, 32 i 1.
+Próg wybieramy wyłącznie na walidacji.
+Maksymalizujemy recall przy FPR nie większym niż 1\%.
+W IoT-23 ten warunek sprawdzamy osobno dla każdego scenariusza walidacyjnego.
+Oceniano też wariant z przewagą benign 99 do 1. Nie powielano przy tym wierszy.
+
+\subsection*{Ewaluacja}
+
+Dla IoT-23 przygotowano dwa testy.
+Pierwszy zawiera znane rodziny malware, drugi rodziny nieznane.
+Dla NSL-KDD jest jeden pełny test.
+Raporty zawierają ROC-AUC, Average Precision, precision, recall, F1 i FPR.
+Wyniki są również rozbite na pojedyncze scenariusze.
+Dołączono wykresy krzywych ROC oraz krzywych precision i recall.
+
+\section*{Problemy z IoT-23}
+
+\begin{itemize}
+    \item Brak niezależnych sesji czystych urządzeń. Część wierszy benign pochodzi ze scenariuszy infekcji.
+    \item Rozkłady treningu i walidacji są różne. W treningu malicious ma głównie stan \texttt{history = S}. W walidacji dominują \texttt{I} oraz \texttt{DTT}.
+    \item Proporcje klas są skrajne i zmienne. Trening ma 92,54\% malicious, walidacja 20,63\%, test znany 89,94\%, a test nieznany 99,75\%.
+    \item Próg wyznaczony na walidacji nie przenosi się na test.
+\end{itemize}
+
+Różnicę rozkładów widać w wynikach prostych modeli.
+Regresja logistyczna osiągnęła AUC 0,9372 na treningu, a 0,2381 na walidacji.
+MLP miała odpowiednio 0,9555 i 0,1044.
+Nie świadczy to o odwróconych etykietach.
+To zmiana zachowań między scenariuszami.
+
+Osobny problem dotyczył LightGBM na CUDA.
+Pierwotny model tworzył jedno drzewo z jednym liściem i zwracał stały wynik.
+Przyczyną była obsługa wag klasy w wersji 4.7.0.
+Poprawka przekazuje te wagi jako wagi wierszy i odrzuca modele bez żadnego podziału.
+Błąd CUDA zniknął, ale generalizacja się nie poprawiła.
+
+\section*{Próby poprawy}
+
+Pierwsza wersja używała tylko LightGBM.
+Wyniki na teście wyglądały bardzo dobrze.
+Późniejsza diagnostyka pokazała jednak błąd CUDA oraz różnicę rozkładów.
+
+Kolejna wersja dodała regresję logistyczną i MLP oraz pełny zestaw metryk.
+LightGBM dawał wtedy zero alarmów.
+Pozostałe dwa modele miały AUC poniżej 0,5 na teście znanym.
+Rozszerzenie cech i pełny podział danych nie zmieniły liczby wykryć.
+
+Zrównoważenie walidacji i wyznaczanie progu dla każdego scenariusza osobno poprawiło ranking.
+AUC na znanych rodzinach wzrosło z 0,96075 do 0,97423.
+Na nieznanych rodzinach wzrosło z 0,92774 do 0,96921.
+Recall pozostał jednak na poziomie 0,556\% dla znanych i 0\% dla nieznanych.
+
+Zwiększenie wagi klasy malicious nie pomogło.
+AUC na nieznanych rodzinach spadło do 0,86984.
+Dodatkowy test z przewagą benign 99 do 1 również dał prawie zero wykryć.
+
+Dopiero eksperyment na NSL-KDD przy tym samym protokole pokazał około 80\% recall przy 8\% FPR.
+To ustaliło, że kod działa poprawnie, a problem leży w danych IoT-23.
+
+\section*{Wyniki}
+
+\begin{table}[htbp]
+\centering
+\caption{IoT-23. Wyniki na teście znanych i nieznanych rodzin.}
+\begin{tabular}{lccccc}
+\toprule
+Model & AUC znane & Recall znane & FPR znane & AUC nieznane & Recall nieznane \\
+\midrule
+LightGBM & 0,9742 & 0,54\% & 0,08\% & 0,9738 & 0\% \\
+Logistic & 0,3108 & 0,11\% & 2,65\% & 0,2189 & ok. 0\% \\
+MLP      & 0,3292 & 0,40\% & 2,27\% & 0,8148 & ok. 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/iot23/test_known_curves.png}
+\caption{IoT-23, test znanych rodzin. Krzywe ROC i precision-recall.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{NSL-KDD. Wyniki na pełnym teście KDDTest+.}
+\begin{tabular}{lcccc}
+\toprule
+Model & ROC-AUC & AP & Recall & FPR \\
+\midrule
+LightGBM & 0,9636 & 0,9685 & 81,9\% & 8,7\% \\
+Logistic & 0,8243 & 0,8749 & 60,0\% & 7,4\% \\
+MLP      & 0,9186 & 0,9227 & 71,5\% & 7,9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../results/nsl_kdd/test_curves.png}
+\caption{NSL-KDD, test KDDTest+. Krzywe ROC i precision-recall.}
+\end{figure}
+
+\subsection*{Analiza wyników}
+
+NSL-KDD pokazuje, że detektor działa operacyjnie.
+LightGBM osiąga ROC-AUC 0,9636 i wykrywa 81,9\% ataków przy FPR 8,7\%.
+MLP i regresja logistyczna są słabsze, ale nadal wykrywają odpowiednio 71,5\% oraz 60,0\% ataków.
+Kolejność modeli według AUC jest taka sama jak w IoT-23.
+Wysokiemu AP 0,9685 odpowiada udział malicious w teście, czyli 0,5692.
+Ten wynik nie jest więc efektem samej przewagi klasy.
+FPR na teście jest wyższy niż 1\% zadane na walidacji.
+Wynika to z nieznanych typów ataków obecnych w KDDTest+.
+
+IoT-23 daje zupełnie inny obraz.
+LightGBM ma AUC 0,9742 na znanych rodzinach i 0,9738 na nieznanych.
+Ranking jest więc bardzo dobry.
+Przy progu z walidacji model wykrywa jednak 0,54\% znanych ataków i 0\% nieznanych.
+Krzywa ROC na rysunku pokazuje, że skok TPR następuje dopiero powyżej FPR 1\%.
+Nawet idealny próg przy FPR 1\% dałby 0,556\% wykrytych znanych ataków i około 0,0017\% nieznanych.
+Jest to granica wynikająca z danych, a nie z użytego algorytmu.
+
+Wysokie Average Precision na teście nieznanych również myli.
+Wynosi ono 0,9998, ale 99,75\% wierszy to malicious.
+Model bez zdolności rozróżniania miałby AP równe udziałowi tej klasy, czyli 0,9975.
+Różnica jest znikoma.
+W tym teście trzeba czytać recall i FPR, a nie samą wartość AP.
+
+Regresja logistyczna i MLP na teście znanym mają AUC poniżej 0,5.
+Oznacza to odwrotną zależność od etykiety.
+Na teście nieznanych MLP ma AUC 0,8148, ale wykrywa mniej niż 0,001\% ataków.
+Dobry ranking nie oznacza tu działającego detektora.
+
+Protokół eksperymentu jest poprawny, co potwierdza NSL-KDD.
+W IoT-23 problemem są dane.
+Brakuje sesji czystych urządzeń.
+Zachowania w poszczególnych scenariuszach różnią się na tyle, że próg z walidacji nie przenosi się na test.
+
+\end{document}

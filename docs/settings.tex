@@ -1,0 +1,158 @@
+% Marginesy
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,a4paper]{geometry}
+
+% Jakieś pakiety
+\usepackage{csvsimple}
+\usepackage{graphicx} % For including images
+\usepackage[T1]{fontenc} % Font encoding
+\usepackage[utf8]{inputenc} % Input encoding
+\usepackage[polish]{babel} % Polish language support
+\usepackage{tgtermes} % Times New Roman font
+\usepackage{titlesec} % Customizing section titles
+\usepackage{tocloft} % Customizing table of contents
+\usepackage{setspace} % Line spacing
+\usepackage{indentfirst} % Indent first paragraph of sections
+\usepackage{ragged2e} % Justify text
+\usepackage[format=plain,
+  labelfont=it,
+  textfont=it,
+  labelsep=period,
+justification=centering]{caption}% Image decription
+\usepackage{tabularx}     % w preambule
+\usepackage{array}        % dla \newcolumntype
+\newcolumntype{L}{>{\raggedright\arraybackslash}X} % kol
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\usepackage{minted} % Code blocks
+\usepackage[style=ieee,backend=biber]{biblatex} % Ensure backend is set to biber
+\usepackage{csquotes}
+\usepackage{afterpage}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\hypersetup{colorlinks,%
+  citecolor=black,%
+  filecolor=black,%
+  linkcolor=black,%
+  urlcolor=black,%
+}
+\usepackage{float}
+
+% Customizing figure captions
+\makeatletter
+\renewcommand{\fnum@figure}{Rys. \thefigure}
+\makeatother
+
+% Spacing dla tych elementów
+\titlespacing*{\chapter}{0pt}{0pt}{6pt}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+% Customizing table of contents title font
+\renewcommand{\cfttoctitlefont}{\fontsize{16}{18}\selectfont\bfseries}
+
+% Indentacja, spacing
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{1.25cm}
+\setstretch{1.5}
+
+% Łamanie
+\hyphenpenalty=5000
+\exhyphenpenalty=5000
+\lefthyphenmin=5
+\righthyphenmin=5
+\tolerance=1000
+\emergencystretch=1em
+
+% Justify paragraphs
+\justifying
+
+% Customizing section font size to 13pt
+\titleformat{\section}
+{\normalfont\fontsize{13}{15}\bfseries} % Font size and style
+{\thesection}{1em}{}
+
+% Customizing subsection font size to 12pt
+\titleformat{\subsection}
+{\normalfont\fontsize{12}{14}\bfseries} % Font size and style
+{\thesubsection}{1em}{}
+
+% Ustawienia bloków kodu
+\setminted{
+  frame=single,
+  baselinestretch=1
+}
+
+\makeatletter
+\renewcommand{\@makechapterhead}[1]{%
+  {\parindent \z@ \raggedright
+    \ifnum \c@secnumdepth >\m@ne
+    \fontsize{14}{16}\bfseries \thechapter\quad
+    \fi
+    \fontsize{14}{16} \bfseries #1\par\nobreak
+    \vskip 6\p@}}
+\makeatother
+
+\newcommand\blankpage{%
+  \null
+  \thispagestyle{empty}%
+  \addtocounter{page}{-1}%
+\newpage}
+
+\let\tempone\itemize
+\let\temptwo\enditemize
+\renewenvironment{itemize}{\tempone\addtolength{\itemsep}{-0.4\baselineskip}}{\temptwo}
+
+% Poprawiona konfiguracja biblatex
+% Print the URL normally; append the raw `urldate` at the end
+\DeclareFieldFormat{urldate}{#1}
+\renewbibmacro*{url+urldate}{%
+  \printfield{url}%
+}
+
+% Ensure `urldate` appears after URL/DOI/eprint where those are printed.
+% Many styles (including `ieee`) call the `doi+eprint+url` macro at the
+% end of the entry; we redefine it to append `urldate` in parentheses.
+\renewbibmacro*{doi+eprint+url}{%
+  \printfield{doi}%
+  \newunit\newblock
+  \printfield{eprint}%
+  \newunit\newblock
+  \printfield{url}%
+  \iffieldundef{urldate}{}{
+    \addspace\printtext[parens]{\printfield{urldate}}%
+  }%
+}
+
+% Some styles (including `ieee`) use the `url+urldate` macro to print
+% URL and its access date. Ensure it prints the parsed urldate via
+% `\printurldate` so that separate year/month/day fields are formatted.
+\renewbibmacro*{url+urldate}{%
+  \printfield{url}%
+  \iffieldundef{urldate}{}{
+    \addspace\printtext[parens]{\printurldate}%
+  }%
+}
+
+% Fallback: if biber split the access date into parts (urlyear/urlmonth/urlday)
+% then `urldate` may be undefined. Append a formatted (YYYY-MM-DD) date at
+% the end of each bibliography item only when `urldate` is not set but
+% `urlyear` is present. Hook into `finentry` so the date appears at the
+% end of the entry (not at its beginning).
+\renewbibmacro*{finentry}{%
+  \iffieldundef{urldate}{%
+    \iffieldundef{urlyear}{}{%
+      \space\printtext[parens]{%
+        \printtext{dostępne: }%
+        \printfield{urlyear}%
+        \iffieldundef{urlmonth}{}{-\printfield{urlmonth}}%
+        \iffieldundef{urlday}{}{-\printfield{urlday}}%
+      }%
+    }%
+  }{}%
+  \finentry
+}
+
+
+\addbibresource{bibliografia.bib}
+
+\usepackage{diagbox}

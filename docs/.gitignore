@@ -1,0 +1,9 @@
+.direnv
+
+main.*
+!**/main.tex
+!**/main.pdf
+
+wykresy/
+
+*.minted
